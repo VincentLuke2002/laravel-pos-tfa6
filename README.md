@@ -1,51 +1,52 @@
-# Northstar POS Laravel Foundations
+# Mosaic POS From Arrays to Eloquent
 
-Northstar POS is a four-page Laravel 13 project created for IT0049 TFA5. It demonstrates Laravel routing, controllers, Blade layouts, and temporary static-array data before a real database is introduced.
+Mosaic POS is a four-page Laravel 13 project created for IT0049 TFA6. It upgrades the TFA5 foundation from temporary controller arrays to a real SQLite database powered by migrations, a seeder, and Eloquent models.
 
 ## Required pages
 
-- `/` - landing page
-- `/about` - project overview
-- `/customers` - five customer records from a static PHP array
-- `/users` - five staff records from a static PHP array
+- `/` - database overview with live customer and user counts
+- `/about` - migration-to-Blade data flow
+- `/customers` - customer records retrieved through the `Customer` model
+- `/users` - staff records retrieved through the `User` model
 
-The customer and user views use Blade `@foreach` loops to render the records supplied by their controllers.
+## Database design
+
+The `customers` table contains `full_name`, `email`, `phone`, and timestamps. The `users` table contains a unique `username`, `full_name`, and timestamps. `DatabaseSeeder` creates five records in each table.
 
 ## Requirements
 
 - PHP 8.3 or newer
 - Composer
+- PHP SQLite extension
 
-## Run locally
-
-Open this folder in VS Code and run:
+## Local setup
 
 ```powershell
+git clone https://github.com/VincentLuke2002/laravel-pos-tfa6.git
+cd laravel-pos-tfa6
 composer install
 Copy-Item .env.example .env
 php artisan key:generate
-php artisan serve --port=8083
+New-Item database\database.sqlite -ItemType File -Force
+php artisan migrate:fresh --seed
+php artisan serve --port=8086
 ```
 
-Open `http://localhost:8083` in a browser.
-
-The project uses static arrays for the assignment pages, so no database setup is required.
+Open `http://127.0.0.1:8086`.
 
 ## Project structure
 
-- `routes/web.php` registers all four routes.
-- `app/Http/Controllers/PageController.php` handles the landing and about pages.
-- `app/Http/Controllers/CustomerController.php` contains the temporary customer array.
-- `app/Http/Controllers/UserController.php` contains the temporary staff array.
-- `resources/views/layouts/app.blade.php` provides the shared page structure and navigation.
-- `resources/views/pages` contains the landing and about views.
-- `resources/views/customers/index.blade.php` displays customers with `@foreach`.
-- `resources/views/users/index.blade.php` displays staff with `@foreach`.
-- `public/css/app.css` contains the responsive visual design.
+- `database/migrations` defines the customer and user schemas.
+- `database/seeders/DatabaseSeeder.php` creates the ten required sample records.
+- `app/Models/Customer.php` and `app/Models/User.php` provide Eloquent access.
+- `app/Http/Controllers/CustomerController.php` and `UserController.php` retrieve model collections.
+- `resources/views` contains the shared layout and four pages.
+- `public/css/app.css` contains the responsive Mosaic interface.
 
-## Verify the project
+## Verification
 
 ```powershell
 php artisan route:list
 php artisan test
+vendor\bin\pint --test
 ```

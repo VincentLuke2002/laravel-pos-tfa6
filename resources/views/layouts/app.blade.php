@@ -3,33 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A four-page Laravel point-of-sale foundation project.">
-    <title>@yield('title', 'Home') | Northstar POS</title>
+    <meta name="description" content="Mosaic POS, a database-backed Laravel point-of-sale foundation.">
+    <title>@yield('title', 'Dashboard') | Mosaic POS</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    <header class="site-header">
-        <div class="nav-shell">
-            <a class="brand" href="{{ route('home') }}" aria-label="Northstar POS home">
-                <span class="brand-mark">N</span>
-                <span>Northstar <b>POS</b></span>
-            </a>
-            <nav aria-label="Main navigation">
-                <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
-                <a class="{{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a>
-                <a class="{{ request()->routeIs('customers.*') ? 'active' : '' }}" href="{{ route('customers.index') }}">Customers</a>
-                <a class="{{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">Users</a>
-            </nav>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="{{ route('home') }}" aria-label="Mosaic POS home">
+            <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+            <span><strong>Mosaic</strong><small>Point of Sale</small></span>
+        </a>
+
+        <p class="nav-label">Workspace</p>
+        <nav aria-label="Main navigation">
+            <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}"><span>⌂</span> Overview</a>
+            <a class="{{ request()->routeIs('customers.*') ? 'active' : '' }}" href="{{ route('customers.index') }}"><span>◎</span> Customers</a>
+            <a class="{{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}"><span>◇</span> User accounts</a>
+            <a class="{{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}"><span>i</span> About</a>
+        </nav>
+
+        <div class="database-card">
+            <span class="database-icon">DB</span>
+            <div><strong>SQLite connected</strong><small>Eloquent data layer</small></div>
+            <i></i>
         </div>
-    </header>
+    </aside>
 
-    <main class="page-shell">
-        @yield('content')
-    </main>
+    <div class="workspace">
+        <header class="topbar">
+            <div><span class="topbar-dot"></span> Database workspace</div>
+            <span>Laravel 13</span>
+        </header>
 
-    <footer>
-        <span>Northstar POS</span>
-        <span>Laravel foundations · {{ date('Y') }}</span>
-    </footer>
+        <main>@yield('content')</main>
+
+        <footer><span>Mosaic POS</span><span>From arrays to Eloquent · {{ date('Y') }}</span></footer>
+    </div>
+</div>
 </body>
 </html>

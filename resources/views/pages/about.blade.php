@@ -3,19 +3,25 @@
 @section('title', 'About')
 
 @section('content')
-<section class="page-hero compact">
-    <span class="eyebrow">About the project</span>
-    <h1>Four pages. One clean Laravel foundation.</h1>
-    <p class="lead">Northstar POS demonstrates how a route, controller, and Blade view work together before a database is introduced.</p>
+<section class="page-heading about-heading">
+    <span class="eyebrow">About Mosaic</span>
+    <h1>One clean path from schema to screen.</h1>
+    <p>This Laravel POS demonstrates how migrations, seeders, Eloquent models, controllers, and Blade views work together around a real SQLite database.</p>
 </section>
 
-<section class="feature-grid">
-    <article class="feature-card"><span class="number">01</span><h2>Routes guide requests</h2><p>Each URL in <code>routes/web.php</code> points to the correct controller method.</p></article>
-    <article class="feature-card"><span class="number">02</span><h2>Controllers prepare data</h2><p>Customer and user records live in clear temporary PHP arrays.</p></article>
-    <article class="feature-card"><span class="number">03</span><h2>Blade renders pages</h2><p>Shared layouts reduce duplication while <code>@@foreach</code> displays each record.</p></article>
+<section class="pipeline">
+    <article><span>01</span><small>Structure</small><h2>Migrations</h2><p>Version-controlled PHP files define the customer and user tables.</p></article>
+    <i>→</i>
+    <article><span>02</span><small>Sample data</small><h2>Seeder</h2><p>Repeatable records make the application ready after one command.</p></article>
+    <i>→</i>
+    <article><span>03</span><small>Data access</small><h2>Eloquent</h2><p>Models retrieve records as expressive Laravel objects.</p></article>
+    <i>→</i>
+    <article><span>04</span><small>Presentation</small><h2>Blade</h2><p>Views loop through model collections to render each account.</p></article>
 </section>
 
-<section class="workflow">
-    <div><span>1</span><strong>Browser request</strong></div><i>→</i><div><span>2</span><strong>Laravel route</strong></div><i>→</i><div><span>3</span><strong>Controller</strong></div><i>→</i><div><span>4</span><strong>Blade view</strong></div>
+<section class="developer-strip">
+    <div class="developer-mark">VL</div>
+    <div><span class="eyebrow">Developer</span><h2>Vincent Luke Elpedez</h2><p>IT0049 Web System Technologies · TC36</p></div>
+    <div class="tech-list"><span>Laravel 13</span><span>Eloquent ORM</span><span>SQLite</span><span>Blade</span></div>
 </section>
 @endsection
